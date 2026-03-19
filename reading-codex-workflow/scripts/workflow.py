@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 from datetime import datetime
 from pathlib import Path
@@ -27,7 +28,9 @@ def slugify(text: str) -> str:
 
 
 def build_paths(root: Path, title: str, image_url: str) -> WorkflowPaths:
-    run_dir = root / "outputs" / f"{datetime.now():%Y%m%d-%H%M%S}-{slugify(title)}"
+    outputs_root = root / "outputs"
+    _clear_previous_outputs(outputs_root)
+    run_dir = outputs_root / f"{datetime.now():%Y%m%d-%H%M%S}-{slugify(title)}"
     run_dir.mkdir(parents=True, exist_ok=True)
     return WorkflowPaths(
         root=root,
@@ -86,7 +89,16 @@ def run(
         },
     )
     paths.breakdown_md.write_text(render_breakdowns_markdown(breakdowns), encoding="utf-8")
-    paths.wechat_html.write_text(render_breakdowns_html(breakdowns), encoding="utf-8")
+    paths.wechat_html.write_text(
+        render_breakdowns_html(
+            breakdowns,
+            article_title=article.title,
+            article_source=article.source,
+            article_date=article.date,
+            cover_src=paths.cover_image.name,
+        ),
+        encoding="utf-8",
+    )
 
     if publish_wechat:
         draft_id = publish_to_wechat(
@@ -179,6 +191,17 @@ def _truncate_wechat_title(title: str, max_bytes: int = 64) -> str:
             break
         buffer.extend(chunk)
     return buffer.decode("utf-8", errors="ignore") + suffix
+
+
+def _clear_previous_outputs(outputs_root: Path) -> None:
+    outputs_root.mkdir(parents=True, exist_ok=True)
+    for child in outputs_root.iterdir():
+        if child.name == ".gitkeep":
+            continue
+        if child.is_dir():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
 
 
 def _choose_sentences(

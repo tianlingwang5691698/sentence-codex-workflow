@@ -47,6 +47,8 @@ class PhraseItem:
     phrase: str
     meaning: str
     note: str
+    collocation: str = ""
+    recommend_memorize: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

@@ -19,105 +19,246 @@ LOCAL_TZ = ZoneInfo("Asia/Shanghai")
 CSS = """
 body {
   margin: 0;
-  background: #eef1f6;
-  color: #1d2a44;
+  background: #f3f5f8;
+  color: #22324d;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
 }
 .page {
-  max-width: 390px;
+  max-width: 420px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 20px 16px 64px;
+  padding: 22px 16px 18px;
+  background: #f8f5ef;
+}
+.wechat-card {
+  padding: 18px 16px 20px;
+  border-radius: 20px;
+  border: 1px solid #f4eee4;
   background: #ffffff;
 }
-.eyebrow {
-  color: #7587a5;
-  font-size: 14px;
-  letter-spacing: 0.04em;
-}
-h1 {
-  margin: 0 0 10px;
-  font-size: 24px;
-  line-height: 1.32;
-}
 .meta {
-  color: #8f97a6;
+  color: #9b907f;
   font-size: 14px;
+  line-height: 1.7;
 }
 .section-title {
-  margin-top: 34px;
+  margin-top: 28px;
+  margin-bottom: 8px;
   font-size: 17px;
   font-weight: 700;
+  line-height: 1.38;
+  color: #17315a;
+  letter-spacing: 0;
+}
+.subsection-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #1d3c6a;
 }
 .highlight {
-  background: #fff200;
+  background: #fff29c;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  padding: 0;
-  line-height: 1.68;
+  padding: 0 2px;
+  line-height: 1.82;
 }
 .main-structure {
-  margin-top: 12px;
-  padding: 14px 16px;
-  border-left: 4px solid #c5daf7;
-  background: #f6f8fc;
-  font-size: 17px;
+  margin-top: 10px;
+  padding: 14px 15px;
+  border-left: 3px solid #b7c9e6;
+  background: #f7f9fc;
+  font-size: 16px;
+  line-height: 1.82;
   font-weight: 700;
+  color: #1f2f4c;
 }
 .item {
-  margin-top: 18px;
+  margin-top: 14px;
 }
 .label {
-  color: #204ecf;
+  color: #3c5d88;
   font-weight: 700;
 }
 .muted {
-  color: #4f5d78;
+  color: #60718a;
 }
 ol, ul {
-  padding-left: 24px;
+  margin: 0;
+  padding-left: 22px;
 }
 li {
-  margin: 10px 0;
+  margin: 8px 0;
 }
 p {
-  line-height: 1.68;
+  margin: 0 0 18px;
+  line-height: 1.9;
   font-size: 15px;
   letter-spacing: 0;
-  word-spacing: normal;
+  word-spacing: 0;
   text-align: left;
+  color: #22324d;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 a {
   color: #2859c5;
   text-decoration: none;
 }
+.article-meta {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+.section-box {
+  margin-top: 14px;
+  padding: 14px 15px;
+  border: 1px solid #e7edf4;
+  border-radius: 12px;
+  background: #fbfcfe;
+}
+.section-box.emphasis {
+  border-color: #d9e4f0;
+  background: #f8fbff;
+}
+.analysis-shell {
+  margin-top: 14px;
+  padding-top: 2px;
+  border-top: 1px solid #e8edf5;
+}
+.modifier-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e5ebf3;
+  border-radius: 12px;
+  background: #fcfdff;
+}
+.modifier-index {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #17315a;
+}
+.english-block {
+  text-align: left;
+  letter-spacing: 0;
+  word-spacing: 0 !important;
+  word-break: normal;
+  overflow-wrap: normal !important;
+  white-space: normal;
+}
+.english-title {
+  font-size: 19px;
+  line-height: 1.48;
+  font-weight: 700;
+  color: #28364f;
+}
+.english-paragraph {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #253753;
+}
+.sentence-focus {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #1b2e4b;
+}
+.list-panel {
+  margin-top: 10px;
+  padding: 12px 14px 10px;
+  border: 1px solid #e7edf4;
+  border-radius: 12px;
+  background: #fbfcfe;
+}
+.summary-box {
+  margin-top: 10px;
+  padding: 14px 15px;
+  border: 1px solid #e4ebe4;
+  border-radius: 12px;
+  background: #fafcf8;
+}
+.vocab-title-bar {
+  margin-top: 28px;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border-left: 3px solid #8fb49a;
+  background: #f3f8f4;
+  color: #274f35;
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 700;
+  border-radius: 6px;
+}
+.phrase-card {
+  margin: 0 0 24px;
+  padding: 4px;
+  border-radius: 22px;
+  background: transparent;
+}
+.phrase-card-inner {
+  padding: 22px 16px 14px;
+  border: 1px solid #ece5da;
+  border-radius: 18px;
+  background: #ffffff;
+}
+.phrase-head {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 700;
+  color: #23422d;
+}
+.field-row {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #edf3ee;
+}
+.field-row:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.field-name {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #61816b;
+}
+.field-value {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #24324b;
+}
 .hero-image {
   width: 100%;
-  border-radius: 18px;
-  margin-top: 20px;
+  border-radius: 14px;
+  margin: 4px 0 12px;
   display: block;
-  box-shadow: 0 18px 40px rgba(29, 42, 68, 0.12);
+  border: 1px solid #e6ebf2;
 }
 .sentence-card {
-  margin-top: 22px;
-  padding: 20px 18px;
-  border-radius: 16px;
+  margin-top: 18px;
+  padding: 18px 16px;
+  border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 6px 18px rgba(29, 42, 68, 0.06);
+  border: 1px solid #e7edf4;
 }
 .rank-badge {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #edf3ff;
-  color: #1f4fbe;
+  background: #eef4fb;
+  color: #345c93;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13px;
 }
 .score {
   margin-left: 10px;
-  color: #587198;
-  font-size: 14px;
+  color: #7287a5;
+  font-size: 13px;
 }
 .tag-list {
   margin-top: 12px;
@@ -127,19 +268,20 @@ a {
   margin: 0 8px 8px 0;
   padding: 6px 10px;
   border-radius: 999px;
-  background: #f2efe8;
-  color: #43546f;
+  background: #f4f6f8;
+  color: #51657f;
   font-size: 13px;
 }
 .sentence-text {
-  font-size: 20px;
-  line-height: 1.9;
+  font-size: 19px;
+  line-height: 1.86;
 }
 .tip-box {
   margin-top: 28px;
-  padding: 18px 20px;
-  border-left: 4px solid #a7c1f7;
-  background: #f5f8ff;
+  padding: 16px 18px;
+  border-left: 3px solid #bdd0ea;
+  background: #f7f9fc;
+  border-radius: 0 12px 12px 0;
 }
 .action-row {
   margin-top: 16px;
@@ -151,7 +293,7 @@ a {
   appearance: none;
   border: none;
   border-radius: 999px;
-  background: #1f4fbe;
+  background: #28518d;
   color: #ffffff;
   padding: 10px 16px;
   font-size: 14px;
@@ -159,12 +301,12 @@ a {
   cursor: pointer;
 }
 .button.secondary {
-  background: #eef3ff;
-  color: #204ecf;
+  background: #eef4fb;
+  color: #355b8f;
 }
 .button.ghost {
-  background: #f4f0e8;
-  color: #4a5c79;
+  background: #eef2ee;
+  color: #44604d;
 }
 .button:disabled {
   opacity: 0.5;
@@ -174,9 +316,9 @@ a {
   display: none;
   margin-top: 36px;
   padding: 20px 18px;
-  border-radius: 16px;
+  border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 8px 22px rgba(29, 42, 68, 0.06);
+  border: 1px solid #e7edf4;
 }
 .editor-panel.visible {
   display: block;
@@ -193,7 +335,7 @@ textarea {
   width: 100%;
   min-height: 120px;
   border: 1px solid #d8e1f0;
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px;
   box-sizing: border-box;
   font: 15px/1.8 "SFMono-Regular", Menlo, Consolas, monospace;
@@ -213,6 +355,7 @@ textarea {
   margin-top: 14px;
   color: #5d6c86;
   font-size: 14px;
+  line-height: 1.6;
 }
 """
 
@@ -430,6 +573,8 @@ def render_manual_article_html(payload: dict) -> str:
 
     sentence = payload.get("sentence", "")
     paragraph = _resolve_preview_paragraph(article, sentence, payload.get("paragraph", ""))
+    cover_src = article.get("cover_preview_url") or article.get("cover_path", "")
+    source_meta = _format_source_meta(article.get("source", ""), article.get("date", ""))
     sections = _parse_manual_sections(payload.get("raw_content", ""))
     main_structure, modifier_items, analysis_intro = _parse_analysis_block(sections.get("analysis", ""))
     understanding_items = _parse_numbered_lines(sections.get("understanding", ""))
@@ -445,30 +590,22 @@ def render_manual_article_html(payload: dict) -> str:
         f'<p style="margin:0 0 12px; font-size:18px; line-height:1.95;"><strong>{index}.</strong> {esc(item)}</p>'
         for index, item in enumerate(writing_lines, start=1)
     )
-    display_date = _format_header_datetime(article.get("date", ""))
     payload_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     paragraph_html = _build_highlighted_html(paragraph, sentence, before='<span class="highlight">', after="</span>")
     modifier_html = "".join(
         f"""
-        <div class="item" style="margin-top:24px; margin-bottom:30px;">
-          <p style="margin:0 0 16px; font-size:17px; line-height:1.45; font-weight:700; color:#14284b;">{index}. {esc(item['title'])}</p>
-          <p style="margin:0 0 16px; font-size:15px; line-height:1.9; color:#1d2a44;">{esc(item['phrase'])}</p>
-          <p style="margin:0 0 14px; font-size:15px; line-height:1.78; color:#1d2a44;"><span class="label">修饰对象：</span> {esc(item['target'])}</p>
-          <p style="margin:0 0 8px; font-size:15px; line-height:1.9; color:#5a6b86;"><strong>说明：</strong> {esc(item['note'])}</p>
+        <div style="margin-top:12px; padding:12px 14px; border:1px solid #e5ebf3; border-radius:12px; background:#fcfdff;">
+          <p style="margin:0 0 10px; font-size:15px; line-height:1.45; font-weight:700; color:#17315a;">{index}. {esc(item['title'])}</p>
+          <p style="margin:0 0 12px; font-size:15px; line-height:1.82; color:#22324d; text-align:left; letter-spacing:0; word-spacing:normal;">{esc(item['phrase'])}</p>
+          <p style="margin:0 0 10px; font-size:14px; line-height:1.72; color:#22324d;"><span style="color:#3c5d88; font-weight:700;">修饰对象</span></p>
+          <p style="margin:0 0 10px; font-size:14px; line-height:1.72; color:#60718a;">{esc(item['target'])}</p>
+          <p style="margin:0 0 8px; font-size:14px; line-height:1.72; color:#22324d;"><span style="color:#3c5d88; font-weight:700;">说明</span></p>
+          <p style="margin:0; font-size:14px; line-height:1.72; color:#60718a;">{esc(item['note'])}</p>
         </div>
         """
         for index, item in enumerate(modifier_items, start=1)
     )
-    phrase_html = "".join(
-        f"""
-        <div class="item">
-          <p style="margin:0 0 8px; font-size:18px; line-height:1.9; font-weight:700;">{index}. {esc(item['term'])}</p>
-          <p style="margin:0 0 8px; font-size:18px; line-height:1.9;"><strong>含义：</strong> {esc(item['meaning'])}</p>
-          <p style="margin:0; font-size:18px; line-height:1.9;"><strong>说明：</strong> {esc(item['note'])}</p>
-        </div>
-        """
-        for index, item in enumerate(phrase_items, start=1)
-    )
+    phrase_html = _render_phrase_cards_html(phrase_items)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -479,42 +616,57 @@ def render_manual_article_html(payload: dict) -> str:
 </head>
 <body>
   <main class="page">
-    <h1 style="margin:0 0 10px; font-size:21px; line-height:1.28; font-weight:700; color:#14284b; letter-spacing:0; word-spacing:normal;">外刊每日一句 | 长难句拆解</h1>
-    <p style="margin:0 0 26px; font-size:14px; line-height:1.6; color:#cad0db;">English Learning <span style="display:inline-block; min-width:10px;"></span><span style="color:#7a8fc4; font-weight:400;">CafeCentral</span></p>
-
+    <article class="wechat-card">
     <div class="action-row" style="margin-top: 0;">
       <button id="previewPublishButton" class="button ghost" type="button" onclick="publishFromPreview()">发送草稿箱</button>
     </div>
     <div id="previewStatusText" class="status-text"></div>
 
-    <div class="section-title" style="margin-top:18px; margin-bottom:6px; color:#b7becb; font-size:16px; line-height:1.3; font-weight:500;">文章来源</div>
-    <p style="margin:0 0 6px; font-size:15px; line-height:1.58; color:#556a92; font-weight:400;">{esc(article.get("title", ""))}</p>
-    <p style="margin:0 0 22px; font-size:13px; line-height:1.55; color:#c2c8d3; font-weight:400;">{esc(article.get("source", ""))}</p>
+    {f'<img class="hero-image" src="{esc(cover_src)}" alt="article cover" />' if cover_src else ''}
+    <div class="article-meta">
+      <p class="english-block english-title" style="margin:0 0 14px;">{esc(article.get("title", ""))}</p>
+      <p class="meta" style="margin:0 0 14px;">{esc(source_meta)}</p>
+    </div>
 
-    <div class="section-title" style="margin-top:18px; margin-bottom:6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【原段落】</div>
-    <p style="margin:0 0 18px; font-size:15px; line-height:1.58; color:#44587b; letter-spacing:0; word-spacing:normal; text-align:left; word-break:normal; overflow-wrap:normal;">{paragraph_html}</p>
+    <div class="section-title" style="margin-top:28px;">【原段落】</div>
+    <div style="padding:14px 15px; border:1px solid #e7edf4; border-radius:12px; background:#fbfcfe;">
+      <p style="margin:0; font-size:15px; line-height:1.9; color:#314764; letter-spacing:0; word-spacing:0; text-align:left; word-break:normal; overflow-wrap:break-word;">{paragraph_html}</p>
+    </div>
 
-    <div class="section-title" style="margin-top:18px; margin-bottom:6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【长难句】</div>
-    <p style="margin:0 0 18px; font-size:15px; line-height:1.58; color:#1d2a44; letter-spacing:0; word-spacing:normal; text-align:left; word-break:normal; overflow-wrap:normal;">{esc(sentence)}</p>
+    <div class="section-title" style="margin-top:28px;">【长难句】</div>
+    <div style="padding:14px 15px; border:1px solid #dbe5f0; border-radius:12px; background:#f8fbff;">
+      <p style="margin:0; font-size:15px; line-height:1.9; color:#1b2e4b; letter-spacing:0; word-spacing:0; text-align:left; word-break:normal; overflow-wrap:break-word;">{esc(sentence)}</p>
+    </div>
 
-    <div class="section-title" style="margin-top:18px; margin-bottom:6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【分析】</div>
-    <p style="margin:0 0 6px; font-size:15px; line-height:1.54; font-weight:700; color:#14284b;">主干结构</p>
-    <div class="main-structure">{esc(main_structure)}</div>
-    <p style="margin:0 0 14px; font-size:15px; line-height:1.62; color:#1d2a44;">{analysis_intro_html}</p>
-    <p class="section-title" style="margin-top:18px; margin-bottom:6px; font-size:17px; line-height:1.28; font-weight:700; color:#14284b;">修饰成分</p>
-    {modifier_html}
+    <div class="section-title" style="margin-top:30px;">【分析】</div>
+    <div style="padding-top:2px; border-top:1px solid #e8edf5;">
+      <p style="margin:12px 0 8px; font-size:15px; line-height:1.45; font-weight:700; color:#1d3c6a;">主干结构</p>
+      <div class="main-structure">{esc(main_structure)}</div>
+      <div style="margin-top:10px; padding:12px 14px; border-left:3px solid #c8d6e8; border-radius:0 10px 10px 0; background:#f7f9fc;">
+        <p style="margin:0; font-size:15px; line-height:1.8; color:#22324d;">{analysis_intro_html}</p>
+      </div>
+      <p style="margin:18px 0 10px; font-size:15px; line-height:1.45; font-weight:700; color:#1d3c6a;">修饰成分</p>
+      {modifier_html}
+    </div>
 
-    <div class="section-title" style="margin-top:18px; margin-bottom:6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">理解顺序</div>
-    {understanding_html}
+    <div class="section-title" style="margin-top:28px;">理解顺序</div>
+    <div style="padding:12px 14px 10px; border:1px solid #e7edf4; border-radius:12px; background:#fbfcfe;">
+      {understanding_html}
+    </div>
 
-    <div class="section-title" style="margin-top:18px; margin-bottom:6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【自然翻译】</div>
-    <p style="margin:0 0 16px; font-size:15px; line-height:1.62; color:#1d2a44;">{translation}</p>
+    <div class="section-title" style="margin-top:28px;">【自然翻译】</div>
+    <div style="padding:14px 15px; border:1px solid #e4ebe4; border-radius:12px; background:#fafcf8;">
+      <p style="margin:0; font-size:15px; line-height:1.8; color:#22324d;">{translation}</p>
+    </div>
 
-    <div class="section-title" style="margin-top:18px; margin-bottom:6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【词汇与表达】</div>
+    <div class="vocab-title-bar">【词汇与表达】</div>
     {phrase_html}
 
-    <div class="section-title" style="margin-top:18px; margin-bottom:6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【写作参考】</div>
-    {writing_html}
+    <div class="section-title" style="margin-top:28px;">【写作参考】</div>
+    <div style="padding:12px 14px 10px; border:1px solid #e7edf4; border-radius:12px; background:#fbfcfe;">
+      {writing_html}
+    </div>
+    </article>
   </main>
   <script>
     const PREVIEW_PAYLOAD = {payload_json};
@@ -556,6 +708,17 @@ def render_manual_wechat_html(payload: dict, *, inline_image_url: str = "") -> s
 
     sentence = payload.get("sentence", "")
     paragraph = _resolve_preview_paragraph(article, sentence, payload.get("paragraph", ""))
+    cover_src = inline_image_url or article.get("cover_path", "")
+    source_meta = _format_source_meta(article.get("source", ""), article.get("date", ""))
+    panel_border = "#e7e0d4"
+    panel_bg = "#fffdfa"
+    accent_bg = "#f4f8f6"
+    accent_border = "#9ab7a3"
+    accent_text = "#244c39"
+    heading_text = "#17315a"
+    body_text = "#24324b"
+    muted_text = "#6d7c73"
+    cream_bar = "#f8f2e8"
     sections = _parse_manual_sections(payload.get("raw_content", ""))
     main_structure, modifier_items, analysis_intro = _parse_analysis_block(sections.get("analysis", ""))
     understanding_items = _parse_numbered_lines(sections.get("understanding", ""))
@@ -567,74 +730,98 @@ def render_manual_wechat_html(payload: dict, *, inline_image_url: str = "") -> s
     paragraph_html = _build_highlighted_html(
         paragraph,
         sentence,
-        before='<span style="background:#fff15a; padding:0; line-height:1.66; letter-spacing:0; word-spacing:normal; text-align:left; box-decoration-break:clone; -webkit-box-decoration-break:clone;">',
+        before='<span style="background:#fff29c; padding:0 2px; line-height:1.82; letter-spacing:0; word-spacing:normal; text-align:left; box-decoration-break:clone; -webkit-box-decoration-break:clone;">',
         after="</span>",
     )
 
     modifier_html = "".join(
         f"""
-        <div style="margin-top:24px; margin-bottom:32px;">
-          <p style="margin:0 0 16px; font-size:17px; line-height:1.45; font-weight:700; color:#14284b;">{index}. {esc(item['title'])}</p>
-          <p style="margin:0 0 16px; font-size:15px; line-height:1.9; color:#1d2a44;">{esc(item['phrase'])}</p>
-          <p style="margin:0 0 14px; font-size:15px; line-height:1.78; color:#1d2a44;"><span style="color:#2d63d5; font-weight:700;">修饰对象：</span> {esc(item['target'])}</p>
-          <p style="margin:0 0 8px; font-size:15px; line-height:1.9; color:#5a6b86;"><strong>说明：</strong> {esc(item['note'])}</p>
-        </div>
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 16px; background:{panel_bg}; border:1px solid {panel_border};">
+          <tr>
+            <td style="padding:10px 14px; background:{accent_bg}; border-left:3px solid {accent_border}; font-size:16px; line-height:1.6; font-weight:700; color:{heading_text};">{index}. {esc(item['title'])}</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 14px 6px; font-size:15px; line-height:1.88; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{esc(item['phrase'])}</td>
+          </tr>
+          <tr>
+            <td style="padding:2px 14px 4px; font-size:13px; line-height:1.5; font-weight:700; color:{accent_text};">修饰对象</td>
+          </tr>
+          <tr>
+            <td style="padding:0 14px 8px; font-size:15px; line-height:1.82; color:{muted_text};">{esc(item['target'])}</td>
+          </tr>
+          <tr>
+            <td style="padding:2px 14px 4px; font-size:13px; line-height:1.5; font-weight:700; color:{accent_text};">说明</td>
+          </tr>
+          <tr>
+            <td style="padding:0 14px 12px; font-size:15px; line-height:1.82; color:{muted_text};">{esc(item['note'])}</td>
+          </tr>
+        </table>
         """
         for index, item in enumerate(modifier_items, start=1)
     )
 
     understanding_html = "".join(
-        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.62;"><strong>{index}.</strong> {esc(item)}</p>'
+        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.74; color:#22324d;"><strong>{index}.</strong> {esc(item)}</p>'
         for index, item in enumerate(understanding_items, start=1)
     )
 
-    phrase_html = "".join(
-        f"""
-        <div style="margin-top:16px;">
-          <p style="margin:0 0 6px; font-size:16px; line-height:1.6; font-weight:700;">{index}. {esc(item['term'])}</p>
-          <p style="margin:0 0 6px; font-size:15px; line-height:1.58;"><strong>含义：</strong> {esc(item['meaning'])}</p>
-          <p style="margin:0; font-size:15px; line-height:1.62;"><strong>说明：</strong> {esc(item['note'])}</p>
-        </div>
-        """
-        for index, item in enumerate(phrase_items, start=1)
-    )
+    phrase_html = _render_wechat_phrase_cards_html(phrase_items)
+    phrase_html = phrase_html.replace("#f7f1e4", cream_bar).replace("#ece4d8", panel_border).replace("#2f4f3b", accent_text).replace("#24324b", body_text)
 
     writing_html = "".join(
-        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.62;"><strong>{index}.</strong> {esc(item)}</p>'
+        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.74; color:#22324d;"><strong>{index}.</strong> {esc(item)}</p>'
         for index, item in enumerate(writing_lines, start=1)
     )
 
-    del inline_image_url
-
     return f"""
-<section style="margin:0; padding:0 20px; color:#1d2a44; font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif; word-break:normal; overflow-wrap:normal; letter-spacing:0; word-spacing:normal; text-align:left;">
-  <h2 style="margin:0 0 6px; font-size:16px; line-height:1.3; font-weight:500; color:#b7becb;">文章来源</h2>
-  <p style="margin:0 0 8px; font-size:17px; line-height:1.74; color:#556a92; letter-spacing:0; word-break:normal; overflow-wrap:normal; font-weight:400;">{esc(article.get("title", ""))}</p>
-  <p style="margin:0 0 18px; font-size:13px; line-height:1.55; color:#c2c8d3; font-weight:400;">{esc(article.get("source", ""))}</p>
+<section style="margin:0; padding:0; color:#22324d; font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif; text-align:left;">
+  {f'<p style="margin:0 0 14px;"><img src="{esc(cover_src)}" alt="article cover" style="display:block; width:100%;" /></p>' if cover_src else ''}
+  <p style="margin:0 0 14px; font-size:19px; line-height:1.48; font-weight:700; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:normal; white-space:normal;">{esc(article.get("title", ""))}</p>
+  <p style="margin:0 0 22px; font-size:14px; line-height:1.7; color:{muted_text};">{esc(source_meta)}</p>
 
-  <h2 style="margin:0 0 6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【原段落】</h2>
-  <p style="margin:0 0 18px; font-size:15px; line-height:1.58; color:#44587b; letter-spacing:0; word-spacing:normal; text-align:left; word-break:normal; overflow-wrap:normal;">{paragraph_html}</p>
+  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【原段落】</p>
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 18px; background:{panel_bg}; border:1px solid {panel_border};">
+    <tr>
+      <td style="padding:14px 14px; font-size:15px; line-height:1.9; color:#314764; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{paragraph_html}</td>
+    </tr>
+  </table>
 
-  <h2 style="margin:0 0 6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【长难句】</h2>
-  <p style="margin:0 0 18px; font-size:15px; line-height:1.58; color:#1d2a44; letter-spacing:0; word-spacing:normal; text-align:left; word-break:normal; overflow-wrap:normal;">{esc(sentence)}</p>
+  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【长难句】</p>
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 18px; background:{accent_bg}; border:1px solid {panel_border};">
+    <tr>
+      <td style="padding:14px 14px; font-size:15px; line-height:1.9; color:#1b2e4b; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{esc(sentence)}</td>
+    </tr>
+  </table>
 
-  <h2 style="margin:0 0 6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【分析】</h2>
-  <p style="margin:0 0 8px; font-size:17px; line-height:1.75; font-weight:700; color:#14284b;">主干结构</p>
-  <div style="margin-top:8px; margin-bottom:16px; padding:12px 14px; border-left:4px solid #c5daf7; background:#f6f8fc; font-size:16px; line-height:1.8; font-weight:700; color:#1d2a44;">{esc(main_structure)}</div>
-  <p style="margin:0 0 14px; font-size:15px; line-height:1.62; color:#1d2a44;">{analysis_intro_html}</p>
-  <p style="margin:0 0 6px; font-size:17px; line-height:1.28; font-weight:700; color:#14284b;">修饰成分</p>
+  <p style="margin:28px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【分析】</p>
+  <p style="margin:0 0 8px; font-size:15px; line-height:1.7; font-weight:700; color:{accent_text};">主干结构</p>
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 16px;">
+    <tr>
+      <td style="width:3px; background:{accent_border};"></td>
+      <td style="padding:12px 12px; background:{accent_bg}; font-size:16px; line-height:1.82; font-weight:700; color:{body_text};">{esc(main_structure)}</td>
+    </tr>
+  </table>
+  <p style="margin:18px 0 10px; font-size:15px; line-height:1.7; font-weight:700; color:{accent_text};">修饰成分</p>
   {modifier_html}
 
-  <h2 style="margin:18px 0 6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">理解顺序</h2>
+  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">理解顺序</p>
   {understanding_html}
 
-  <h2 style="margin:18px 0 6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【自然翻译】</h2>
-  <p style="margin:0 0 18px; font-size:15px; line-height:1.62; color:#1d2a44;">{translation}</p>
+  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【自然翻译】</p>
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 18px; background:{panel_bg}; border:1px solid {panel_border};">
+    <tr>
+      <td style="padding:14px 14px; font-size:15px; line-height:1.9; color:{body_text};">{translation}</td>
+    </tr>
+  </table>
 
-  <h2 style="margin:18px 0 6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【词汇与表达】</h2>
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:28px 0 16px;">
+    <tr>
+      <td style="padding:10px 14px; background:{accent_bg}; border-left:3px solid {accent_border}; font-size:15px; line-height:1.2; font-weight:700; color:{accent_text};">【词汇与表达】</td>
+    </tr>
+  </table>
   {phrase_html}
 
-  <h2 style="margin:18px 0 6px; font-size:18px; line-height:1.28; font-weight:700; color:#14284b;">【写作参考】</h2>
+  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【写作参考】</p>
   {writing_html}
 </section>
 """.strip()
@@ -771,9 +958,15 @@ def _parse_phrase_items(raw: str) -> list[dict[str, str]]:
             if current:
                 items.append(current)
             _, term = stripped.split(". ", 1)
-            current = {"term": term.strip(), "meaning": "", "note": ""}
+            current = {"term": term.strip(), "meaning": "", "note": "", "collocation": "", "recommend": ""}
         elif current is not None and (stripped.startswith("含义:") or stripped.startswith("含义：")):
             current["meaning"] = stripped.split(":", 1)[-1].split("：", 1)[-1].strip()
+        elif current is not None and (stripped.startswith("常见搭配:") or stripped.startswith("常见搭配：")):
+            current["collocation"] = stripped.split(":", 1)[-1].split("：", 1)[-1].strip()
+        elif current is not None and (
+            stripped.startswith("是否推荐重点背:") or stripped.startswith("是否推荐重点背：") or stripped.startswith("推荐重点背:") or stripped.startswith("推荐重点背：")
+        ):
+            current["recommend"] = stripped.split(":", 1)[-1].split("：", 1)[-1].strip()
         elif current is not None and (stripped.startswith("说明:") or stripped.startswith("说明：")):
             current["note"] = stripped.split(":", 1)[-1].split("：", 1)[-1].strip()
         elif current is not None:
@@ -783,25 +976,130 @@ def _parse_phrase_items(raw: str) -> list[dict[str, str]]:
     return items
 
 
-def render_breakdowns_html(breakdowns: list[SentenceBreakdown]) -> str:
+def _render_phrase_cards_html(phrase_items: list[dict[str, str]]) -> str:
+    def esc(value: str) -> str:
+        return html.escape(value or "")
+
+    cards: list[str] = []
+    for index, item in enumerate(phrase_items, start=1):
+        rows = [
+            (
+                "含义",
+                item.get("meaning") or "待补充",
+            ),
+            (
+                "说明",
+                item.get("note") or "待补充",
+            ),
+        ]
+        if item.get("collocation"):
+            rows.append(("常见搭配", item["collocation"]))
+        if item.get("recommend"):
+            rows.append(("是否推荐重点背", item["recommend"]))
+        fields_html = "".join(
+            f"""
+            <div class="field-row">
+              <p class="field-name">{esc(label)}</p>
+              <p class="field-value">{esc(value)}</p>
+            </div>
+            """
+            for label, value in rows
+        )
+        cards.append(
+            f"""
+            <div class="phrase-card">
+              <div class="phrase-card-inner">
+                <p class="phrase-head">{index}. {esc(item.get("term", ""))}</p>
+                {fields_html}
+              </div>
+            </div>
+            """
+        )
+    return "".join(cards)
+
+
+def _render_wechat_phrase_cards_html(phrase_items: list[dict[str, str]]) -> str:
+    def esc(value: str) -> str:
+        return html.escape(value or "")
+
+    cards: list[str] = []
+    for index, item in enumerate(phrase_items, start=1):
+        rows = [
+            ("含义", item.get("meaning") or "待补充"),
+            ("说明", item.get("note") or "待补充"),
+        ]
+        if item.get("collocation"):
+            rows.append(("常见搭配", item["collocation"]))
+        if item.get("recommend"):
+            rows.append(("是否推荐重点背", item["recommend"]))
+        body_html = "".join(
+            f"""
+            <p style="margin:0 0 12px; font-size:15px; line-height:1.9; color:#24324b;">
+              <strong style="color:#2f4f3b;">{esc(label)}：</strong>{esc(value)}
+            </p>
+            """
+            for label, value in rows
+        )
+        cards.append(
+            f"""
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:separate; border-spacing:0; margin:0 0 22px;">
+              <tr>
+                <td style="height:14px; background:#f7f1e4; border:1px solid #ece4d8; border-bottom:none;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0; border:1px solid #ece4d8; background:#ffffff;">
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse;">
+                    <tr>
+                      <td style="padding:16px 18px 12px; font-size:16px; line-height:1.7; font-weight:700; color:#24324b; border-bottom:1px solid #ece4d8;">{index}. {esc(item.get("term", ""))}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:16px 18px 4px; background:#ffffff;">
+                        {body_html}
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+            """
+        )
+    return "".join(cards)
+
+
+def render_breakdowns_html(
+    breakdowns: list[SentenceBreakdown],
+    *,
+    article_title: str = "",
+    article_source: str = "",
+    article_date: str = "",
+    cover_src: str = "",
+) -> str:
     first = breakdowns[0]
 
     def esc(value: str) -> str:
         return html.escape(value)
+    title = article_title or first.title
+    source = article_source or first.source
+    source_meta = _format_source_meta(source, article_date)
     sections = "".join(_render_single_breakdown_html(item, index=index) for index, item in enumerate(breakdowns, start=1))
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{esc(first.title)}</title>
+  <title>{esc(title)}</title>
   <style>{CSS}</style>
 </head>
 <body>
   <main class="page">
-    <div class="eyebrow">English Learning · {esc(first.source)}</div>
-    <h1>外刊每日一句 | 长难句拆解</h1>
-    {sections}
+    <article class="wechat-card">
+      {f'<img class="hero-image" src="{esc(cover_src)}" alt="article cover" />' if cover_src else ''}
+      <div class="article-meta">
+        <p class="english-block english-title" style="margin:0 0 14px;">{esc(title)}</p>
+        <p class="meta" style="margin:0 0 14px;">{esc(source_meta)}</p>
+      </div>
+      {sections}
+    </article>
   </main>
 </body>
 </html>
@@ -919,59 +1217,92 @@ def _render_single_breakdown_html(breakdown: SentenceBreakdown, *, index: int) -
 
     modifiers_html = "".join(
         f"""
-        <div class="item">
-          <p><strong>{sub_index}. {esc(item.label)}</strong></p>
-          <p>{esc(item.text)}</p>
+        <div class="modifier-card">
+          <p class="modifier-index">{sub_index}. {esc(item.label)}</p>
+          <p class="english-block">{esc(item.text)}</p>
           <p><span class="label">修饰对象：</span> {esc(item.target)}</p>
-          <p><span class="label">说明：</span> {esc(item.note)}</p>
+          <p class="muted"><span class="label">说明：</span> {esc(item.note)}</p>
         </div>
         """
         for sub_index, item in enumerate(breakdown.modifiers, start=1)
     )
     steps_html = "".join(f"<li>{esc(step)}</li>" for step in breakdown.understanding_steps)
-    phrases_html = "".join(
-        f"""
-        <div class="item">
-          <p><strong>{sub_index}. {esc(item.phrase)}</strong></p>
-          <p><span class="label">含义：</span> {esc(item.meaning)}</p>
-          <p><span class="label">说明：</span> {esc(item.note)}</p>
-        </div>
-        """
-        for sub_index, item in enumerate(breakdown.phrases, start=1)
+    phrases_html = _render_phrase_cards_html(
+        [
+            {
+                "term": item.phrase,
+                "meaning": item.meaning,
+                "note": item.note,
+                "collocation": getattr(item, "collocation", ""),
+                "recommend": getattr(item, "recommend_memorize", ""),
+            }
+            for item in breakdown.phrases
+        ]
     )
     writing_html = "".join(f"<li>{esc(item)}</li>" for item in breakdown.writing_tips)
     return f"""
-    <div class="section-title">文章来源</div>
-    <p>{esc(breakdown.title)}<br><span class="muted">{esc(breakdown.source)}</span></p>
-
     <div class="section-title">【原段落】</div>
-    <p><span class="highlight">{esc(breakdown.paragraph)}</span></p>
+    <div class="section-box">
+      <p class="english-block english-paragraph"><span class="highlight">{esc(breakdown.paragraph)}</span></p>
+    </div>
 
     <div class="section-title">【段落语境】</div>
-    <p>{esc(breakdown.context)}</p>
+    <div class="section-box emphasis">
+      <p>{esc(breakdown.context)}</p>
+    </div>
 
     <div class="section-title">【长难句 {index}】</div>
-    <p>{esc(breakdown.sentence)}</p>
+    <div class="section-box emphasis">
+      <p class="english-block sentence-focus">{esc(breakdown.sentence)}</p>
+    </div>
 
     <div class="section-title">【分析】</div>
-    <p><strong>主干结构</strong></p>
-    <div class="main-structure">{esc(breakdown.main_structure)}</div>
+    <div class="analysis-shell">
+      <p class="subsection-title" style="margin-top:12px;">主干结构</p>
+      <div class="main-structure">{esc(breakdown.main_structure)}</div>
+      <p class="subsection-title" style="margin-top:18px;">修饰成分</p>
+      {modifiers_html}
+    </div>
 
-    <p class="section-title">修饰成分</p>
-    {modifiers_html}
-
-    <p class="section-title">理解顺序</p>
-    <ol>{steps_html}</ol>
+    <div class="section-title">理解顺序</div>
+    <div class="list-panel">
+      <ol>{steps_html}</ol>
+    </div>
 
     <div class="section-title">【自然翻译】</div>
-    <p>{esc(breakdown.natural_translation)}</p>
+    <div class="summary-box">
+      <p>{esc(breakdown.natural_translation)}</p>
+    </div>
 
-    <div class="section-title">【词汇与表达】</div>
+    <div class="vocab-title-bar">【词汇与表达】</div>
     {phrases_html}
 
     <div class="section-title">【写作参考】</div>
-    <ol>{writing_html}</ol>
+    <div class="list-panel">
+      <ol>{writing_html}</ol>
+    </div>
     """
+
+
+def _format_source_meta(source: str, raw_date: str) -> str:
+    source = (source or "").strip()
+    publish_date = _format_source_publish_date(raw_date)
+    if source and publish_date:
+        return f"{source} · {publish_date}"
+    return source or publish_date
+
+
+def _format_source_publish_date(raw: str) -> str:
+    if not raw:
+        return ""
+    try:
+        normalized = raw.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(normalized)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return f"{dt.year}-{dt.month:02d}-{dt.day:02d}"
+    except Exception:
+        return raw
 
 
 def render_breakdowns_markdown(breakdowns: list[SentenceBreakdown]) -> str:
@@ -1029,6 +1360,8 @@ def render_breakdowns_markdown(breakdowns: list[SentenceBreakdown]) -> str:
                     f"{index}. {item.phrase}",
                     f"含义：{item.meaning}",
                     f"说明：{item.note}",
+                    *([f"常见搭配：{item.collocation}"] if getattr(item, "collocation", "") else []),
+                    *([f"是否推荐重点背：{item.recommend_memorize}"] if getattr(item, "recommend_memorize", "") else []),
                     "",
                 ]
             )

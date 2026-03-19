@@ -12,6 +12,38 @@ from .models import ModifierItem, PhraseItem, SelectedSentence, SentenceBreakdow
 OPENAI_ENDPOINT = "https://api.openai.com/v1/responses"
 
 
+WECHAT_FINAL_STYLE_PROMPT = """
+You are generating content for a real WeChat Official Account mobile article draft.
+
+This is not a generic webpage and not a design mockup. Write content for the final reading experience inside the WeChat mobile app.
+
+Core goals:
+- mobile-first
+- calm, rational, teaching-oriented
+- clean, light, stable
+- easy to read for a long time on a phone
+- prioritize WeChat compatibility and real reading feel over fancy presentation
+
+Content constraints:
+- the Chinese publish title is filled manually by the editor, so do not generate or repeat a Chinese article title inside the body
+- keep the original English article title only once where needed
+- do not repeat WeChat system metadata such as account name or publish time
+- do not output any original-link block, external-link prompt, ad-like language, or unrelated note
+- keep explanations concise, practical, and suitable for a public WeChat post
+
+English typography constraints:
+- preserve the original English sentence exactly
+- keep English concise and natural for left-aligned mobile reading
+- do not rewrite the English into stretched, slogan-like, or decorative wording
+
+Vocabulary card constraints:
+- each phrase item should be useful for study, not random fragments
+- prioritize stable collocations, high-frequency news expressions, and teachable chunks
+- for each phrase item, provide separate fields for meaning, note, common collocation if available, and whether it is worth memorizing if you can judge that reliably
+- if a field is not needed, return an empty string rather than inventing content
+""".strip()
+
+
 def split_sentences(text: str) -> list[str]:
     text = re.sub(r"\s+", " ", text).strip()
     if not text:
@@ -142,8 +174,10 @@ def _breakdown_with_openai(
     sentence: str,
 ) -> SentenceBreakdown:
     prompt = f"""
-You are generating a Chinese mobile-friendly long-sentence teaching note.
-Follow the exact structure used in this project.
+{WECHAT_FINAL_STYLE_PROMPT}
+
+You are generating a Chinese long-sentence teaching note for this project.
+Follow the exact structure and keep the content ready for the final WeChat article body.
 
 Return strict JSON:
 {{
@@ -156,16 +190,30 @@ Return strict JSON:
   "understanding_steps": ["...", "..."],
   "natural_translation": "...",
   "phrases": [
-    {{"phrase": "...", "meaning": "...", "note": "..."}}
+    {{
+      "phrase": "...",
+      "meaning": "...",
+      "note": "...",
+      "collocation": "...",
+      "recommend_memorize": "..."
+    }}
   ],
   "writing_tips": ["...", "..."]
 }}
 
 Requirements:
-- Chinese explanation
-- concise but useful
-- writing tips are required
+- Chinese explanation, concise but useful
+- keep a clear teaching tone, not academic jargon and not marketing language
+- explain only what helps a phone reader understand and absorb the sentence quickly
+- context should explain why this sentence matters in the paragraph, in 1 to 2 Chinese sentences
+- main_structure should be the stripped-down backbone of the sentence, readable on mobile
+- modifiers should focus on the truly important layers; usually 2 to 4 items are enough
+- understanding_steps should be clear, sequential, and practical for Chinese learners
+- natural_translation should read like natural Chinese suitable for a WeChat article
+- phrases should be 3 to 6 strong vocabulary items, not broken word scraps
+- writing tips are required and should be concrete, transferable, and concise
 - do not invent facts beyond the sentence and paragraph
+- if the article paragraph itself contains extra noise, ignore the noise and keep only useful teaching content
 
 Article title: {title}
 Source: {source}
@@ -203,6 +251,8 @@ Sentence: {sentence}
                 phrase=item.get("phrase", ""),
                 meaning=item.get("meaning", ""),
                 note=item.get("note", ""),
+                collocation=item.get("collocation", ""),
+                recommend_memorize=item.get("recommend_memorize", ""),
             )
             for item in data.get("phrases", [])
         ],
@@ -281,6 +331,8 @@ def _guess_phrases(sentence: str) -> list[PhraseItem]:
                 phrase=phrase,
                 meaning="待结合上下文补充",
                 note="启发式模式下自动提取，建议后续用模型润色。",
+                collocation="",
+                recommend_memorize="",
             )
         )
     return phrases[:6]
