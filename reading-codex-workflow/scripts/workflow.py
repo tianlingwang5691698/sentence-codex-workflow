@@ -138,7 +138,7 @@ def publish_to_wechat(
         digest=digest,
         content_html=content_html,
         thumb_media_id=thumb_media_id,
-        content_source_url=article_url,
+        content_source_url="",
     )
 
 

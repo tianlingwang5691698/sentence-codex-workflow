@@ -710,15 +710,18 @@ def render_manual_wechat_html(payload: dict, *, inline_image_url: str = "") -> s
     paragraph = _resolve_preview_paragraph(article, sentence, payload.get("paragraph", ""))
     cover_src = inline_image_url or article.get("cover_path", "")
     source_meta = _format_source_meta(article.get("source", ""), article.get("date", ""))
-    panel_border = "#e7e0d4"
-    panel_bg = "#fffdfa"
-    accent_bg = "#f4f8f6"
-    accent_border = "#9ab7a3"
-    accent_text = "#244c39"
+    page_bg = "#fcfbf8"
+    card_bg = "#ffffff"
+    panel_border = "#ece7df"
+    soft_panel_bg = "#f9f7f3"
+    accent_bg = "#f7f4ef"
+    accent_border = "#d8cec0"
+    accent_text = "#6a5847"
     heading_text = "#17315a"
-    body_text = "#24324b"
-    muted_text = "#6d7c73"
-    cream_bar = "#f8f2e8"
+    body_text = "#2a3445"
+    muted_text = "#7b7267"
+    soft_bar_bg = "#f7f4ef"
+    soft_bar_text = "#5b4d42"
     sections = _parse_manual_sections(payload.get("raw_content", ""))
     main_structure, modifier_items, analysis_intro = _parse_analysis_block(sections.get("analysis", ""))
     understanding_items = _parse_numbered_lines(sections.get("understanding", ""))
@@ -734,95 +737,112 @@ def render_manual_wechat_html(payload: dict, *, inline_image_url: str = "") -> s
         after="</span>",
     )
 
+    def card(
+        content: str,
+        *,
+        background: str = card_bg,
+        padding: str = "16px 16px",
+        radius: str = "12px",
+        margin: str = "0 0 18px",
+    ) -> str:
+        return (
+            f'<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" '
+            f'style="border-collapse:separate; border-spacing:0; margin:{margin};">'
+            f'<tr><td style="padding:{padding}; background:{background}; border:1px solid {panel_border}; '
+            f'border-radius:{radius};">{content}</td></tr></table>'
+        )
+
+    def card_with_header(title: str, content: str, *, margin: str = "0 0 18px") -> str:
+        return (
+            f'<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" '
+            f'style="border-collapse:separate; border-spacing:0; margin:{margin};">'
+            f'<tr><td style="padding:12px 15px; background:{soft_panel_bg}; border:1px solid {panel_border}; '
+            f'border-bottom:none; border-radius:12px 12px 0 0; font-size:16px; line-height:1.6; font-weight:700; color:{heading_text};">{title}</td></tr>'
+            f'<tr><td style="padding:16px 15px 14px; background:{card_bg}; border:1px solid {panel_border}; '
+            f'border-radius:0 0 12px 12px;">{content}</td></tr></table>'
+        )
+
+    analysis_intro_card = card(
+        analysis_intro_html,
+        background=soft_panel_bg,
+        padding="14px 16px",
+        radius="16px",
+    ) if analysis_intro_html else ""
+
     modifier_html = "".join(
         f"""
-        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 16px; background:{panel_bg}; border:1px solid {panel_border};">
-          <tr>
-            <td style="padding:10px 14px; background:{accent_bg}; border-left:3px solid {accent_border}; font-size:16px; line-height:1.6; font-weight:700; color:{heading_text};">{index}. {esc(item['title'])}</td>
-          </tr>
-          <tr>
-            <td style="padding:12px 14px 6px; font-size:15px; line-height:1.88; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{esc(item['phrase'])}</td>
-          </tr>
-          <tr>
-            <td style="padding:2px 14px 4px; font-size:13px; line-height:1.5; font-weight:700; color:{accent_text};">修饰对象</td>
-          </tr>
-          <tr>
-            <td style="padding:0 14px 8px; font-size:15px; line-height:1.82; color:{muted_text};">{esc(item['target'])}</td>
-          </tr>
-          <tr>
-            <td style="padding:2px 14px 4px; font-size:13px; line-height:1.5; font-weight:700; color:{accent_text};">说明</td>
-          </tr>
-          <tr>
-            <td style="padding:0 14px 12px; font-size:15px; line-height:1.82; color:{muted_text};">{esc(item['note'])}</td>
-          </tr>
-        </table>
+        {card_with_header(
+            f"{index}. {esc(item['title'])}",
+            (
+                f'<p style="margin:0 0 12px; font-size:15px; line-height:1.88; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{esc(item["phrase"])}</p>'
+                f'<p style="margin:0 0 4px; font-size:13px; line-height:1.5; font-weight:700; color:{accent_text};">修饰对象</p>'
+                f'<p style="margin:0 0 10px; font-size:15px; line-height:1.82; color:{muted_text};">{esc(item["target"])}</p>'
+                f'<p style="margin:0 0 4px; font-size:13px; line-height:1.5; font-weight:700; color:{accent_text};">说明</p>'
+                f'<p style="margin:0; font-size:15px; line-height:1.82; color:{muted_text};">{esc(item["note"])}</p>'
+            ),
+            margin="0 0 16px",
+        )}
         """
         for index, item in enumerate(modifier_items, start=1)
     )
 
     understanding_html = "".join(
-        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.74; color:#22324d;"><strong>{index}.</strong> {esc(item)}</p>'
+        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.78; color:{body_text};"><strong>{index}.</strong> {esc(item)}</p>'
         for index, item in enumerate(understanding_items, start=1)
     )
 
-    phrase_html = _render_wechat_phrase_cards_html(phrase_items)
-    phrase_html = phrase_html.replace("#f7f1e4", cream_bar).replace("#ece4d8", panel_border).replace("#2f4f3b", accent_text).replace("#24324b", body_text)
+    phrase_html = _render_wechat_phrase_cards_html(
+        phrase_items,
+        panel_border=panel_border,
+        heading_text=heading_text,
+        body_text=body_text,
+        accent_text=accent_text,
+        soft_bar_bg=soft_bar_bg,
+    )
 
     writing_html = "".join(
-        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.74; color:#22324d;"><strong>{index}.</strong> {esc(item)}</p>'
+        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.78; color:{body_text};"><strong>{index}.</strong> {esc(item)}</p>'
         for index, item in enumerate(writing_lines, start=1)
     )
 
     return f"""
-<section style="margin:0; padding:0; color:#22324d; font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif; text-align:left;">
+<section style="margin:0; padding:0; color:#22324d; font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif; text-align:left; background:{page_bg};">
   {f'<p style="margin:0 0 14px;"><img src="{esc(cover_src)}" alt="article cover" style="display:block; width:100%;" /></p>' if cover_src else ''}
   <p style="margin:0 0 14px; font-size:19px; line-height:1.48; font-weight:700; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:normal; white-space:normal;">{esc(article.get("title", ""))}</p>
   <p style="margin:0 0 22px; font-size:14px; line-height:1.7; color:{muted_text};">{esc(source_meta)}</p>
 
   <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【原段落】</p>
-  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 18px; background:{panel_bg}; border:1px solid {panel_border};">
-    <tr>
-      <td style="padding:14px 14px; font-size:15px; line-height:1.9; color:#314764; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{paragraph_html}</td>
-    </tr>
-  </table>
+  {card(f'<p style="margin:0; font-size:15px; line-height:1.9; color:#314764; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{paragraph_html}</p>')}
 
   <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【长难句】</p>
-  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 18px; background:{accent_bg}; border:1px solid {panel_border};">
-    <tr>
-      <td style="padding:14px 14px; font-size:15px; line-height:1.9; color:#1b2e4b; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{esc(sentence)}</td>
-    </tr>
-  </table>
+  {card(f'<p style="margin:0; font-size:15px; line-height:1.9; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{esc(sentence)}</p>', background=accent_bg)}
 
   <p style="margin:28px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【分析】</p>
   <p style="margin:0 0 8px; font-size:15px; line-height:1.7; font-weight:700; color:{accent_text};">主干结构</p>
-  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 16px;">
-    <tr>
-      <td style="width:3px; background:{accent_border};"></td>
-      <td style="padding:12px 12px; background:{accent_bg}; font-size:16px; line-height:1.82; font-weight:700; color:{body_text};">{esc(main_structure)}</td>
-    </tr>
-  </table>
+  {card(f'<p style="margin:0; font-size:16px; line-height:1.84; font-weight:700; color:{body_text};">{esc(main_structure)}</p>', background=accent_bg, padding="16px 15px")}
+  {analysis_intro_card}
   <p style="margin:18px 0 10px; font-size:15px; line-height:1.7; font-weight:700; color:{accent_text};">修饰成分</p>
   {modifier_html}
 
   <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">理解顺序</p>
-  {understanding_html}
+  {card(
+      understanding_html or f'<p style="margin:0; font-size:15px; line-height:1.84; color:{muted_text};">待补充理解顺序内容</p>',
+      padding="16px 15px 6px",
+      radius="12px",
+  )}
 
   <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【自然翻译】</p>
-  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:0 0 18px; background:{panel_bg}; border:1px solid {panel_border};">
-    <tr>
-      <td style="padding:14px 14px; font-size:15px; line-height:1.9; color:{body_text};">{translation}</td>
-    </tr>
-  </table>
+  {card(f'<p style="margin:0; font-size:15px; line-height:1.9; color:{body_text};">{translation}</p>', padding="16px 15px", radius="12px")}
 
-  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse; margin:28px 0 16px;">
-    <tr>
-      <td style="padding:10px 14px; background:{accent_bg}; border-left:3px solid {accent_border}; font-size:15px; line-height:1.2; font-weight:700; color:{accent_text};">【词汇与表达】</td>
-    </tr>
-  </table>
+  <div style="margin:28px 0 16px; padding:11px 15px; background:{soft_bar_bg}; border:1px solid {panel_border}; border-radius:12px; font-size:15px; line-height:1.2; font-weight:700; color:{soft_bar_text};">【词汇与表达】</div>
   {phrase_html}
 
   <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【写作参考】</p>
-  {writing_html}
+  {card(
+      writing_html or f'<p style="margin:0; font-size:15px; line-height:1.84; color:{muted_text};">待补充写作参考内容</p>',
+      padding="16px 15px 6px",
+      radius="12px",
+  )}
 </section>
 """.strip()
 
@@ -834,6 +854,7 @@ def _parse_manual_sections(raw: str) -> dict[str, str]:
     mapping = {
         "【分析】": "analysis",
         "理解顺序": "understanding",
+        "【理解顺序】": "understanding",
         "【自然翻译】": "translation",
         "【词汇与表达】": "phrases",
         "【写作参考】": "writing",
@@ -928,17 +949,20 @@ def _parse_numbered_lines(raw: str) -> list[str]:
         stripped = line.strip()
         if not stripped:
             continue
-        if stripped[0].isdigit() and any(marker in stripped for marker in (".", "、")):
+        normalized = stripped.replace("．", ".").replace("。", ".").replace("）", ")")
+        if normalized[0].isdigit() and any(marker in normalized for marker in (".", "、", ")")):
             if buffer:
                 items.append(buffer.strip())
-            if ".\t" in stripped:
-                _, content = stripped.split(".\t", 1)
-            elif ". " in stripped:
-                _, content = stripped.split(". ", 1)
-            elif "、" in stripped:
-                _, content = stripped.split("、", 1)
+            if ".\t" in normalized:
+                _, content = normalized.split(".\t", 1)
+            elif ". " in normalized:
+                _, content = normalized.split(". ", 1)
+            elif ")" in normalized:
+                _, content = normalized.split(")", 1)
+            elif "、" in normalized:
+                _, content = normalized.split("、", 1)
             else:
-                content = stripped[1:]
+                content = normalized[1:]
             buffer = content.strip()
         else:
             buffer = (buffer + " " + stripped).strip()
@@ -1018,7 +1042,15 @@ def _render_phrase_cards_html(phrase_items: list[dict[str, str]]) -> str:
     return "".join(cards)
 
 
-def _render_wechat_phrase_cards_html(phrase_items: list[dict[str, str]]) -> str:
+def _render_wechat_phrase_cards_html(
+    phrase_items: list[dict[str, str]],
+    *,
+    panel_border: str = "#ece4d8",
+    heading_text: str = "#24324b",
+    body_text: str = "#24324b",
+    accent_text: str = "#2f4f3b",
+    soft_bar_bg: str = "#ffffff",
+) -> str:
     def esc(value: str) -> str:
         return html.escape(value or "")
 
@@ -1034,8 +1066,8 @@ def _render_wechat_phrase_cards_html(phrase_items: list[dict[str, str]]) -> str:
             rows.append(("是否推荐重点背", item["recommend"]))
         body_html = "".join(
             f"""
-            <p style="margin:0 0 12px; font-size:15px; line-height:1.9; color:#24324b;">
-              <strong style="color:#2f4f3b;">{esc(label)}：</strong>{esc(value)}
+            <p style="margin:0 0 12px; font-size:15px; line-height:1.86; color:{body_text};">
+              <strong style="color:{accent_text};">{esc(label)}：</strong>{esc(value)}
             </p>
             """
             for label, value in rows
@@ -1044,20 +1076,11 @@ def _render_wechat_phrase_cards_html(phrase_items: list[dict[str, str]]) -> str:
             f"""
             <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:separate; border-spacing:0; margin:0 0 22px;">
               <tr>
-                <td style="height:14px; background:#f7f1e4; border:1px solid #ece4d8; border-bottom:none;"></td>
+                <td style="padding:12px 16px; background:{soft_bar_bg}; border:1px solid {panel_border}; border-bottom:none; border-radius:12px 12px 0 0; font-size:16px; line-height:1.68; font-weight:700; color:{heading_text};">{index}. {esc(item.get("term", ""))}</td>
               </tr>
               <tr>
-                <td style="padding:0; border:1px solid #ece4d8; background:#ffffff;">
-                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse:collapse;">
-                    <tr>
-                      <td style="padding:16px 18px 12px; font-size:16px; line-height:1.7; font-weight:700; color:#24324b; border-bottom:1px solid #ece4d8;">{index}. {esc(item.get("term", ""))}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:16px 18px 4px; background:#ffffff;">
-                        {body_html}
-                      </td>
-                    </tr>
-                  </table>
+                <td style="padding:16px 16px 4px; background:#ffffff; border:1px solid {panel_border}; border-radius:0 0 12px 12px;">
+                  {body_html}
                 </td>
               </tr>
             </table>
