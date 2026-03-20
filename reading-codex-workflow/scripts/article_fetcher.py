@@ -4,7 +4,7 @@ import json
 import re
 from html import unescape
 from html.parser import HTMLParser
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 from .models import Article
@@ -13,6 +13,10 @@ from .models import Article
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0 Safari/537.36"
+)
+GUARDIAN_API_TEMPLATE = (
+    "https://content.guardianapis.com/{path}"
+    "?api-key=test&show-fields=headline,body,thumbnail,publication,byline,main"
 )
 
 
@@ -146,8 +150,14 @@ def _iter_json_nodes(payload: object):
 
 def fetch_article(url: str, timeout: int = 20) -> Article:
     request = Request(url, headers={"User-Agent": USER_AGENT})
-    with urlopen(request, timeout=timeout) as response:
-        html = response.read().decode("utf-8", errors="ignore")
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            html = response.read().decode("utf-8", errors="ignore")
+    except Exception:
+        guardian_article = _fetch_guardian_article(url, timeout=timeout)
+        if guardian_article is not None:
+            return guardian_article
+        raise
 
     parser = _ArticleHTMLParser()
     parser.feed(html)
@@ -198,6 +208,45 @@ def fetch_article(url: str, timeout: int = 20) -> Article:
     )
 
 
+def _fetch_guardian_article(url: str, timeout: int) -> Article | None:
+    parsed = urlparse(url)
+    if "theguardian.com" not in parsed.netloc:
+        return None
+
+    api_path = parsed.path.lstrip("/")
+    if not api_path:
+        return None
+
+    request = Request(
+        GUARDIAN_API_TEMPLATE.format(path=api_path),
+        headers={"User-Agent": USER_AGENT},
+    )
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except Exception:
+        return None
+
+    content = payload.get("response", {}).get("content", {})
+    fields = content.get("fields", {})
+    body_html = fields.get("body", "")
+    paragraphs = _extract_paragraphs_from_html(body_html)
+    body = "\n\n".join(paragraphs).strip()
+    if not body:
+        return None
+
+    image_url = fields.get("thumbnail", "").strip() or _extract_image_from_html(fields.get("main", ""))
+    return Article(
+        url=content.get("webUrl", url),
+        title=(fields.get("headline") or content.get("webTitle") or "Unknown").strip(),
+        source=(fields.get("publication") or "The Guardian").strip(),
+        date=(content.get("webPublicationDate") or "Unknown").strip(),
+        body=body,
+        paragraphs=paragraphs,
+        image_url=image_url,
+    )
+
+
 def download_binary(url: str, timeout: int = 30) -> bytes:
     request = Request(url, headers={"User-Agent": USER_AGENT})
     with urlopen(request, timeout=timeout) as response:
@@ -217,3 +266,18 @@ def _dedupe_paragraphs(paragraphs: list[str]) -> list[str]:
         seen.add(key)
         cleaned.append(normalized)
     return cleaned
+
+
+def _extract_paragraphs_from_html(html: str) -> list[str]:
+    if not html.strip():
+        return []
+    parser = _ArticleHTMLParser()
+    parser.feed(f"<html><body>{html}</body></html>")
+    return _dedupe_paragraphs(parser.paragraphs)
+
+
+def _extract_image_from_html(html: str) -> str:
+    match = re.search(r'<img[^>]+src="([^"]+)"', html)
+    if not match:
+        return ""
+    return match.group(1).strip()

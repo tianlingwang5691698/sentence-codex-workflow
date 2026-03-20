@@ -1,96 +1,109 @@
 # Reading Codex Workflow
 
-This project turns an article link into:
+这个项目把一篇英文文章链接处理成一套可发布的阅读材料，保留的核心流程包括：
 
-- cleaned article metadata and body text
-- 1 to 3 selected long sentences
-- a mobile-friendly long-sentence breakdown
-- a WeChat-ready HTML article
-- a generated cover image
-- an optional WeChat draft-box publish action
+- 文章抓取
+- 长难句筛选
+- 长难句分析
+- 本地预览
+- 微信草稿发布
 
-## What It Does
+## 项目结构
 
-1. `article-fetch`
-   - fetches the page
-   - extracts title, source, date, image, and body paragraphs
-2. `sentence-select`
-   - scores and ranks high-value long sentence candidates
-   - defaults to analyzing rank 1
-   - can analyze the ranks you specify, such as 1 and 3
-   - uses OpenAI if `OPENAI_API_KEY` is available
-   - falls back to heuristics if no API key is configured
-3. `sentence-breakdown`
-   - generates the layered Chinese teaching note
-   - includes required writing tips
-4. WeChat rendering
-   - creates a cover SVG
-   - renders a styled HTML article for WeChat
-5. WeChat draft publishing
-   - uploads the cover
-   - submits the article into the WeChat draft box
+- `scripts/` 核心流程代码
+- `.env.example` 环境变量模板
+- `.env` 本地私有配置，不应提交
+- `outputs/` 每次运行自动生成的结果目录
+- `.agents/` 项目内协作说明与技能文档
 
-## Quick Start
+## 运行要求
+
+- Python 3.10+
+- 可访问外网，用于抓取文章；如启用 OpenAI 或微信发布，也需要相应网络访问
+- 如需更高质量的筛句和拆解，配置 `OPENAI_API_KEY`
+- 如需发送到微信草稿箱，配置 `WECHAT_APP_ID` 和 `WECHAT_APP_SECRET`
+
+## 快速开始
+
+在项目根目录运行：
 
 ```bash
-cd /Users/wangtianlong/资料1/工作流/codex工作流-长难句/reading-codex-workflow
 cp .env.example .env
 python3 -m scripts.workflow "https://example.com/article"
 ```
 
-If you want better sentence selection and breakdown quality, set `OPENAI_API_KEY` first.
-The workflow now requires a real article main image; if the page has no usable lead image, the run will fail instead of generating a fake fallback cover.
+如果文章没有可用主图，流程会直接失败，因为微信封面上传依赖真实图片。
 
-## Sentence Ranking
+## 常用命令
 
-By default, the workflow:
+基础运行：
 
-- creates a ranked candidate list
-- saves it into `selected_sentences.json`
-- analyzes rank 1 only
+```bash
+python3 -m scripts.workflow "https://example.com/article"
+```
 
-To analyze multiple top-ranked sentences:
+分析前 3 个候选句：
 
 ```bash
 python3 -m scripts.workflow "https://example.com/article" --analyze-top 3
 ```
 
-To manually choose specific ranked sentences:
+只分析指定排名：
 
 ```bash
 python3 -m scripts.workflow "https://example.com/article" --select-ranks 1,3
 ```
 
-## Publish To WeChat Draft Box
-
-Set:
-
-- `WECHAT_APP_ID`
-- `WECHAT_APP_SECRET`
-
-Then run:
+生成后自动发布到微信草稿箱：
 
 ```bash
-cd /Users/wangtianlong/资料1/工作流/codex工作流-长难句/reading-codex-workflow
-set -a && source .env && set +a
 python3 -m scripts.workflow "https://example.com/article" --publish-wechat
 ```
 
-## Outputs
+## 本地预览
 
-Each run creates a folder under `outputs/` with:
+工作流运行后，会在对应输出目录生成 `sentence_review.html`。
+
+如果需要手动编辑预览页里的内容并发送草稿箱，可以先启动本地服务：
+
+```bash
+python3 -m scripts.editor_server
+```
+
+默认地址：
+
+```text
+http://127.0.0.1:8765
+```
+
+## 输出内容
+
+每次运行都会在 `outputs/` 下新建一个时间戳目录，常见文件包括：
 
 - `article.json`
 - `selected_sentences.json`
+- `sentence_review.html`
 - `breakdown.json`
 - `breakdown.md`
 - `wechat_article.html`
-- `cover.png`
-- `wechat_publish.json` when draft publishing succeeds
+- `cover.jpg` / `cover.png`
+- `wechat_publish.json` 或 `manual_publish_result.json`（仅在发布相关流程成功时出现）
 
-## Notes
+## 环境变量
 
-- The fetcher uses lightweight HTML parsing and works best on standard news/commentary pages.
-- The run requires a real lead image from the source page because the WeChat draft flow depends on an uploadable cover.
-- WeChat API publishing requires valid official account credentials.
-- The OpenAI path gives much better breakdown quality than the heuristic fallback.
+`.env.example` 中的变量：
+
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL`
+- `WECHAT_APP_ID`
+- `WECHAT_APP_SECRET`
+
+可选补充：
+
+- `WECHAT_AUTHOR`，用于手动预览发布时覆盖默认作者名
+
+## 说明
+
+- 文章抓取使用轻量 HTML 解析，对标准新闻 / 评论类网页效果最好。
+- 未配置 `OPENAI_API_KEY` 时，会回退到本地启发式规则，仍可运行，但筛句和分析质量会弱一些。
+- `outputs/` 属于运行产物，迁移或提交代码时通常不需要保留历史内容。
