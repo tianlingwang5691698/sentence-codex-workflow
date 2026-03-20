@@ -1,0 +1,110 @@
+{
+  "items": [
+    {
+      "sentence": "For now, Galbot’s robots cannot reliably do what, for humans, would be trivial tasks – say, washing the dishes – but Wang, has told Chinese reporters he aims to have 10,000 robots handling basic retail and factory work in three years. (Some AI pioneers, such as Yann LeCun, are extremely sceptical that the current paradigm of deep learning will deliver the results companies such as Galbot hope for.) The purpose of Chen’s visit was to see how Galbot’s robots could be deployed inside an electric vehicle factory, one of the most complex manufacturing environments in the world.",
+      "reason": "包含多层修饰信息，适合训练先抓主干再补细节；含有从句结构，教学价值高",
+      "score": 40.45,
+      "rank": 1,
+      "tags": [
+        "信息密度高",
+        "名词性从句",
+        "介词短语堆叠",
+        "非谓语",
+        "写作可迁移"
+      ]
+    },
+    {
+      "sentence": "The purchase of the Guchi machines, he said, would eliminate 12 assembly operators on the line at a single factory. (General Motors did not confirm the job-reduction targets, but a spokesperson said it implements technology to help improve safety, efficiency and quality, “particularly for physically demanding or repetitive tasks.”) An irony of the Trump administration’s mission to revive industrial production within the US is that much of the machinery required to make America great again comes from the country that motivated America’s industrial revival in the first place.",
+      "reason": "包含多层修饰信息，适合训练先抓主干再补细节；含有从句结构，教学价值高",
+      "score": 34.2,
+      "rank": 2,
+      "tags": [
+        "信息密度高",
+        "名词性从句",
+        "介词短语堆叠",
+        "非谓语",
+        "写作可迁移"
+      ]
+    },
+    {
+      "sentence": "His everyday manner is calm and understated, but when he is in his element – up close with the technology he builds, or in business meetings discussing the imminent replacement of human workers by robots – he wears an exuberant smile that brings to mind an intern on his first day at his dream job.",
+      "reason": "包含多层修饰信息，适合训练先抓主干再补细节；含有从句结构，教学价值高",
+      "score": 26.55,
+      "rank": 3,
+      "tags": [
+        "信息密度高",
+        "名词性从句",
+        "从句",
+        "介词短语堆叠",
+        "非谓语",
+        "写作可迁移"
+      ]
+    },
+    {
+      "sentence": "Chen, an engineer by training, founded Guchi in 2019 with the aim of tackling the hardest automation task in the car factory: “final assembly”, the last leg of production, when all the composite pieces – the dashboard, windows, wheels and seat cushions – come together.",
+      "reason": "包含多层修饰信息，适合训练先抓主干再补细节；含有从句结构，教学价值高",
+      "score": 25.45,
+      "rank": 4,
+      "tags": [
+        "信息密度高",
+        "从句",
+        "介词短语堆叠",
+        "非谓语",
+        "写作可迁移"
+      ]
+    },
+    {
+      "sentence": "There are many job postings for robot trainers on the social media apps Little Red Book and Douyin, the Chinese TikTok, where the comments were filled with the same message: “Are you still recruiting?” I asked some of the jobseekers if they would speak with me, introducing myself as a journalist reporting on China’s robotics boom.",
+      "reason": "包含多层修饰信息，适合训练先抓主干再补细节；含有从句结构，教学价值高",
+      "score": 24.6,
+      "rank": 5,
+      "tags": [
+        "信息密度高",
+        "从句",
+        "介词短语堆叠",
+        "非谓语",
+        "写作可迁移"
+      ]
+    },
+    {
+      "sentence": "When I asked Unitree’s spokespeople who the company’s customers were and whether it sold more robots overseas or in China, they replied tersely: “We do both.” When I contacted the company later, Unitree told me the security presence had no relation to the military: it was a government delegation that had come to learn more about robots.",
+      "reason": "包含多层修饰信息，适合训练先抓主干再补细节；含有从句结构，教学价值高",
+      "score": 24.05,
+      "rank": 6,
+      "tags": [
+        "信息密度高",
+        "名词性从句",
+        "定语从句",
+        "从句",
+        "非谓语",
+        "写作可迁移"
+      ]
+    },
+    {
+      "sentence": "For Galbot to have any chance of deploying their robots in a factory, they need a specialist with decades of complex manufacturing experience who can define the right tasks for the humanoid, what data it needs to learn, and even fill in what the robot cannot yet do.",
+      "reason": "包含多层修饰信息，适合训练先抓主干再补细节；含有从句结构，教学价值高",
+      "score": 21.8,
+      "rank": 7,
+      "tags": [
+        "信息密度高",
+        "定语从句",
+        "介词短语堆叠",
+        "非谓语",
+        "写作可迁移"
+      ]
+    },
+    {
+      "sentence": "The vast build-outs of industries such as semiconductors, solar panels and electric vehicles are impressive to behold, but much of China’s population, which is facing diminishing economic prospects and alarming youth unemployment, are now wondering what all that effort was for.",
+      "reason": "包含多层修饰信息，适合训练先抓主干再补细节；含有从句结构，教学价值高",
+      "score": 20.65,
+      "rank": 8,
+      "tags": [
+        "信息密度高",
+        "名词性从句",
+        "定语从句",
+        "非谓语",
+        "写作可迁移"
+      ]
+    }
+  ]
+}

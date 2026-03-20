@@ -84,7 +84,7 @@ class EditorHandler(BaseHTTPRequestHandler):
             digest=digest,
             content_html=html,
             thumb_media_id=thumb_media_id,
-            content_source_url=article.get("url", ""),
+            content_source_url="",
         )
         output_dir = Path(article.get("output_dir", "")).expanduser()
         if output_dir:
