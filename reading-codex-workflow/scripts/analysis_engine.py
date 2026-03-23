@@ -45,11 +45,46 @@ Vocabulary card constraints:
 
 
 def split_sentences(text: str) -> list[str]:
-    text = re.sub(r"\s+", " ", text).strip()
-    if not text:
+    paragraphs = [re.sub(r"\s+", " ", chunk).strip() for chunk in text.split("\n\n")]
+    paragraphs = [chunk for chunk in paragraphs if chunk]
+    if not paragraphs:
         return []
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z\"“])", text)
-    return [item.strip() for item in parts if len(item.strip()) > 30]
+
+    sentences: list[str] = []
+    for paragraph in paragraphs:
+        sentences.extend(_split_paragraph_into_sentences(paragraph))
+    return [item for item in sentences if len(item) > 30 and _looks_like_single_sentence(item)]
+
+
+def _split_paragraph_into_sentences(paragraph: str) -> list[str]:
+    normalized = re.sub(r'([.!?]["”’\')\]]*)\s+(?=[A-Z0-9"“(])', r"\1\n", paragraph)
+    parts = normalized.splitlines()
+    merged: list[str] = []
+    for part in parts:
+        candidate = part.strip()
+        if not candidate:
+            continue
+        if merged and _should_attach_to_previous(merged[-1], candidate):
+            merged[-1] = f"{merged[-1]} {candidate}".strip()
+        else:
+            merged.append(candidate)
+    return merged
+
+
+def _should_attach_to_previous(previous: str, current: str) -> bool:
+    del previous
+    del current
+    return False
+
+
+def _looks_like_single_sentence(text: str) -> bool:
+    masked = re.sub(r"\([^)]*[.!?][^)]*\)", "", text)
+    boundary_hits = re.findall(r'[.!?]["”’\')\]]+\s+[A-Z0-9"“(]|[.!?]\s+[A-Z0-9"“(]', masked)
+    if len(boundary_hits) > 1:
+        return False
+    if re.search(r'[.!?]["”’\')\]]+\s+[A-Z0-9"“(].+[.!?]["”’\')\]]+\s+[A-Z0-9"“(]', masked):
+        return False
+    return True
 
 
 def select_sentences(body: str, max_count: int = 3) -> list[SelectedSentence]:

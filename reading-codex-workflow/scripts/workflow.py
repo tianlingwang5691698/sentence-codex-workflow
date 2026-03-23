@@ -255,7 +255,12 @@ def main() -> None:
     parser.add_argument(
         "--open-review",
         action="store_true",
-        help="Open the generated sentence review HTML after the workflow finishes.",
+        help="Open the generated sentence review HTML after the workflow finishes. This is enabled by default.",
+    )
+    parser.add_argument(
+        "--no-open-review",
+        action="store_true",
+        help="Do not open the generated sentence review HTML after the workflow finishes.",
     )
     args = parser.parse_args()
 
@@ -276,7 +281,7 @@ def main() -> None:
     print(f"Breakdown markdown: {paths.breakdown_md}")
     print(f"WeChat HTML: {paths.wechat_html}")
     print(f"Cover image: {paths.cover_image}")
-    if args.open_review:
+    if args.open_review or not args.no_open_review:
         _open_file(paths.review_html)
 
 

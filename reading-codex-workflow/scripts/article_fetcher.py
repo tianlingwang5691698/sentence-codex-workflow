@@ -192,7 +192,7 @@ def fetch_article(url: str, timeout: int = 20) -> Article:
     if image_url:
         image_url = urljoin(url, image_url)
 
-    paragraphs = _dedupe_paragraphs(parser.paragraphs)
+    paragraphs = _clean_paragraphs(url, source, parser.paragraphs)
     body = "\n\n".join(paragraphs).strip()
     if not body:
         raise ValueError("Could not extract article body paragraphs from the page.")
@@ -266,6 +266,40 @@ def _dedupe_paragraphs(paragraphs: list[str]) -> list[str]:
         seen.add(key)
         cleaned.append(normalized)
     return cleaned
+
+
+def _clean_paragraphs(url: str, source: str, paragraphs: list[str]) -> list[str]:
+    cleaned = _dedupe_paragraphs(paragraphs)
+    if _is_voa_learning_english(url, source):
+        cleaned = _trim_voa_learning_english_noise(cleaned)
+    return cleaned
+
+
+def _is_voa_learning_english(url: str, source: str) -> bool:
+    parsed = urlparse(url)
+    host = parsed.netloc.lower()
+    source_lower = source.lower()
+    return "learningenglish.voanews.com" in host or "voice of america" in source_lower or "voa" in source_lower
+
+
+def _trim_voa_learning_english_noise(paragraphs: list[str]) -> list[str]:
+    trimmed: list[str] = []
+    for paragraph in paragraphs:
+        normalized = paragraph.strip()
+        if not normalized:
+            continue
+        if re.fullmatch(r"_+", normalized):
+            break
+        if normalized.lower().startswith("we want to hear from you."):
+            break
+        if _looks_like_voa_glossary_entry(normalized):
+            break
+        trimmed.append(normalized)
+    return trimmed
+
+
+def _looks_like_voa_glossary_entry(text: str) -> bool:
+    return bool(re.match(r"^[a-z][a-z\s'-]*\s+[–-][a-z.]+\s+", text))
 
 
 def _extract_paragraphs_from_html(html: str) -> list[str]:
