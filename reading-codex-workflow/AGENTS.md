@@ -2,11 +2,11 @@ This project is used to turn article links into English reading materials.
 
 Rules:
 - Only design and edit the final WeChat draft output driven by `render_manual_wechat_html` and related WeChat-only helpers; if the work drifts into webpage HTML or browser-preview styling, stop immediately.
-- When the user provides an article link, open the source page first before running the workflow.
+- When the user provides an article link, do not automatically open the source page; after a fresh run finishes, only open the latest sentence review input page.
 - Keep the manual review step: the user selects the sentence and pastes the analysis content before final preview or publishing.
 - Never skip the sentence-selection and pasted-analysis step unless the user explicitly asks to skip it.
 - Before opening any newly generated page, clear old outputs, old preview files, and old preview cache from the project workflow.
-- As soon as a fresh run finishes, immediately open the latest sentence review page.
+- As soon as a fresh run finishes, immediately open the latest sentence review input page.
 - Do not automatically open the final WeChat article page.
 - The user chooses the sentence, pastes the analysis, and clicks preview manually.
 - Only open the final WeChat article page when the user explicitly asks to inspect it.
