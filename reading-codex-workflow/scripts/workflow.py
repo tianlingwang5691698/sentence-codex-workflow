@@ -22,6 +22,13 @@ from .render_wechat import (
 from .wechat_api import WeChatClient
 
 
+THEME_PRESET_BY_ID = {
+    "sage": "Sage Reading",
+    "editorial": "Editorial Feature",
+    "graphite": "Graphite Brief",
+}
+
+
 def slugify(text: str) -> str:
     value = re.sub(r"[^a-zA-Z0-9]+", "-", text.strip().lower()).strip("-")
     return value[:60] or datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -57,9 +64,18 @@ def run(
 ) -> WorkflowPaths:
     _load_env_file(root / ".env")
     article = fetch_article(url)
+    recommendation = _recommend_layout_theme(article)
+    article.theme_id = recommendation["theme_id"]
     paths = build_paths(root, article.title, article.image_url)
     _write_cover_asset(article.title, article.source, article.image_url, paths.cover_image)
     article_payload = article.to_dict()
+    article_payload["theme_id"] = recommendation["theme_id"]
+    article_payload["recommended_preset"] = recommendation["preset_name"]
+    article_payload["theme_recommendation"] = {
+        "theme_id": recommendation["theme_id"],
+        "preset_name": recommendation["preset_name"],
+        "reason": recommendation["reason"],
+    }
     article_payload["saved_cover_path"] = str(paths.cover_image)
     article_payload["output_dir"] = str(paths.run_dir)
     write_json(paths.article_json, article_payload)
@@ -219,6 +235,43 @@ def _choose_sentences(
             wanted.append(int(chunk))
         return [item for item in ranked_items if item.rank in wanted]
     return ranked_items[: max(1, analyze_top)]
+
+
+def _is_voa_source(source: str) -> bool:
+    lowered = (source or "").lower()
+    return "voice of america" in lowered or "voa" in lowered
+
+
+def _recommend_layout_theme(article) -> dict[str, str]:
+    source = (article.source or "").lower()
+    title = (article.title or "").lower()
+    body = (article.body or "").lower()
+    text = "\n".join([title, body[:4000]])
+    paragraph_count = len(getattr(article, "paragraphs", []) or [])
+
+    if _is_voa_source(article.source) or "learning english" in source:
+        theme_id = "sage"
+        reason = "文章来源更偏英语阅读整理，默认用更稳妥、完整的阅读稿风格。"
+    elif any(token in text for token in [
+        "meta", "tiktok", "google", "ai", "openai", "technology", "tech", "investigation",
+        "regulation", "ban", "policy", "compliance", "science", "social media",
+    ]):
+        theme_id = "graphite"
+        reason = "文章偏科技 / 政策 / 信息密集型新闻，默认用更紧凑的简报风格。"
+    elif any(token in text for token in [
+        "feature", "interview", "profile", "magazine", "culture", "opinion", "essay", "weekend",
+    ]) or paragraph_count >= 18:
+        theme_id = "editorial"
+        reason = "文章更像专题或长文特写，默认用层次更强的 editorial 风格。"
+    else:
+        theme_id = "sage"
+        reason = "文章结构偏常规新闻稿，默认使用最稳妥的阅读版式。"
+
+    return {
+        "theme_id": theme_id,
+        "preset_name": THEME_PRESET_BY_ID[theme_id],
+        "reason": reason,
+    }
 
 
 def main() -> None:

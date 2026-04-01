@@ -13,7 +13,20 @@ class Article:
     date: str
     body: str
     paragraphs: list[str]
+    publication_title: str = ""
+    original_title: str = ""
     image_url: str = ""
+    body_image_urls: list[str] = field(default_factory=list)
+    body_image_insert_index: int = 0
+    theme_id: str = "sage"
+    section_visibility: dict[str, bool] = field(default_factory=dict)
+    layout_content: dict[str, Any] = field(default_factory=dict)
+    audio_enabled: bool = False
+    audio_file_path: str = ""
+    audio_title: str = ""
+    audio_description: str = ""
+    audio_public_url: str = ""
+    audio_mode: str = "none"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -49,6 +62,7 @@ class PhraseItem:
     note: str
     collocation: str = ""
     recommend_memorize: str = ""
+    asset_tags: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

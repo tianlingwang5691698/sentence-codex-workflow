@@ -11,9 +11,16 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from .models import Article, SelectedSentence, SentenceBreakdown
+from . import wechat_draft_layout
 
 
 LOCAL_TZ = ZoneInfo("Asia/Shanghai")
+DEFAULT_EDITOR_SERVER_HOST = "127.0.0.1"
+DEFAULT_EDITOR_SERVER_PORT = 8765
+
+
+def get_editor_api_base() -> str:
+    return f"http://{DEFAULT_EDITOR_SERVER_HOST}:{DEFAULT_EDITOR_SERVER_PORT}/api"
 
 
 CSS = """
@@ -357,6 +364,18 @@ textarea {
   font-size: 14px;
   line-height: 1.6;
 }
+.hero-shell {
+  padding: 8px 0 24px;
+}
+.link-pill {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #0f6a56;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
 """
 
 
@@ -547,7 +566,7 @@ def render_sentence_review_html(
           throw new Error('请先点击“生成预览”，确认内容无误后再发送');
         }}
         const payload = lastPreviewPayload;
-        const response = await fetch('http://127.0.0.1:8765/api/publish-draft', {{
+        const response = await fetch('{get_editor_api_base()}/publish-draft', {{
           method: 'POST',
           headers: {{ 'Content-Type': 'application/json' }},
           body: JSON.stringify(payload),
@@ -573,7 +592,6 @@ def render_manual_article_html(payload: dict) -> str:
 
     sentence = payload.get("sentence", "")
     paragraph = _resolve_preview_paragraph(article, sentence, payload.get("paragraph", ""))
-    cover_src = article.get("cover_preview_url") or article.get("cover_path", "")
     source_meta = _format_source_meta(article.get("source", ""), article.get("date", ""))
     sections = _parse_manual_sections(payload.get("raw_content", ""))
     main_structure, modifier_items, analysis_intro = _parse_analysis_block(sections.get("analysis", ""))
@@ -590,6 +608,7 @@ def render_manual_article_html(payload: dict) -> str:
         f'<p style="margin:0 0 12px; font-size:18px; line-height:1.95;"><strong>{index}.</strong> {esc(item)}</p>'
         for index, item in enumerate(writing_lines, start=1)
     )
+    display_date = _format_header_datetime(article.get("date", ""))
     payload_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     paragraph_html = _build_highlighted_html(paragraph, sentence, before='<span class="highlight">', after="</span>")
     modifier_html = "".join(
@@ -606,6 +625,11 @@ def render_manual_article_html(payload: dict) -> str:
         for index, item in enumerate(modifier_items, start=1)
     )
     phrase_html = _render_phrase_cards_html(phrase_items)
+    cover_url = article.get("cover_preview_url", "")
+    cover_html = f'<img class="hero-image" src="{esc(cover_url)}" alt="article cover" />' if cover_url else ""
+    article_link = article.get("url", "")
+    link_html = f'<div class="action-row" style="margin-top:14px;"><a class="link-pill" href="{esc(article_link)}" target="_blank" rel="noreferrer">原文全文</a></div>' if article_link else ""
+    source_line = " · ".join(item for item in [article.get("source", ""), _format_display_date(article.get("date", ""))] if item)
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -616,17 +640,19 @@ def render_manual_article_html(payload: dict) -> str:
 </head>
 <body>
   <main class="page">
+    <section class="hero-shell">
+      <h1 style="font-size:28px; line-height:1.35; margin:0 0 10px; color:#222831;">{esc(article.get("title", "文章阅读与长难句拆解"))}</h1>
+      <p style="margin:0 0 18px; font-size:15px; line-height:1.6; color:#9b8c7a;"><span style="color:#355a9c;">CafeCentral</span>{'  ' if display_date else ''}{esc(display_date)}</p>
+      {cover_html}
+      <p style="margin:18px 0 0; font-size:16px; line-height:1.7; color:#8f816f;">{esc(source_line)}</p>
+      {link_html}
+    </section>
+
     <article class="wechat-card">
     <div class="action-row" style="margin-top: 0;">
       <button id="previewPublishButton" class="button ghost" type="button" onclick="publishFromPreview()">发送草稿箱</button>
     </div>
     <div id="previewStatusText" class="status-text"></div>
-
-    {f'<img class="hero-image" src="{esc(cover_src)}" alt="article cover" />' if cover_src else ''}
-    <div class="article-meta">
-      <p class="english-block english-title" style="margin:0 0 14px;">{esc(article.get("title", ""))}</p>
-      <p class="meta" style="margin:0 0 14px;">{esc(source_meta)}</p>
-    </div>
 
     <div class="section-title" style="margin-top:28px;">【原段落】</div>
     <div style="padding:14px 15px; border:1px solid #e7edf4; border-radius:12px; background:#fbfcfe;">
@@ -701,150 +727,10 @@ def render_manual_article_html(payload: dict) -> str:
 
 
 def render_manual_wechat_html(payload: dict, *, inline_image_url: str = "") -> str:
-    article = payload.get("article", {})
-
-    def esc(value: str) -> str:
-        return html.escape(value or "")
-
-    sentence = payload.get("sentence", "")
-    paragraph = _resolve_preview_paragraph(article, sentence, payload.get("paragraph", ""))
-    cover_src = inline_image_url or article.get("cover_path", "")
-    source_meta = _format_source_meta(article.get("source", ""), article.get("date", ""))
-    page_bg = "#fcfbf8"
-    card_bg = "#ffffff"
-    panel_border = "#ece7df"
-    soft_panel_bg = "#f9f7f3"
-    accent_bg = "#f7f4ef"
-    accent_border = "#d8cec0"
-    accent_text = "#6a5847"
-    heading_text = "#17315a"
-    body_text = "#2a3445"
-    muted_text = "#7b7267"
-    soft_bar_bg = "#f7f4ef"
-    soft_bar_text = "#5b4d42"
-    sections = _parse_manual_sections(payload.get("raw_content", ""))
-    main_structure, modifier_items, analysis_intro = _parse_analysis_block(sections.get("analysis", ""))
-    understanding_items = _parse_numbered_lines(sections.get("understanding", ""))
-    translation = esc(sections.get("translation", "")).replace("\n", "<br>")
-    analysis_intro_html = esc(analysis_intro).replace("\n", "<br>")
-    phrase_items = _parse_phrase_items(sections.get("phrases", ""))
-    writing_lines = _parse_numbered_lines(sections.get("writing", ""))
-
-    paragraph_html = _build_highlighted_html(
-        paragraph,
-        sentence,
-        before='<span style="background:#fff29c; padding:0 2px; line-height:1.82; letter-spacing:0; word-spacing:normal; text-align:left; box-decoration-break:clone; -webkit-box-decoration-break:clone;">',
-        after="</span>",
+    return wechat_draft_layout.render_manual_wechat_html(
+        payload,
+        inline_image_url=inline_image_url,
     )
-
-    def card(
-        content: str,
-        *,
-        background: str = card_bg,
-        padding: str = "16px 16px",
-        radius: str = "12px",
-        margin: str = "0 0 18px",
-    ) -> str:
-        return (
-            f'<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" '
-            f'style="border-collapse:separate; border-spacing:0; margin:{margin};">'
-            f'<tr><td style="padding:{padding}; background:{background}; border:1px solid {panel_border}; '
-            f'border-radius:{radius};">{content}</td></tr></table>'
-        )
-
-    def card_with_header(title: str, content: str, *, margin: str = "0 0 18px") -> str:
-        return (
-            f'<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" '
-            f'style="border-collapse:separate; border-spacing:0; margin:{margin};">'
-            f'<tr><td style="padding:12px 15px; background:{soft_panel_bg}; border:1px solid {panel_border}; '
-            f'border-bottom:none; border-radius:12px 12px 0 0; font-size:16px; line-height:1.6; font-weight:700; color:{heading_text};">{title}</td></tr>'
-            f'<tr><td style="padding:16px 15px 14px; background:{card_bg}; border:1px solid {panel_border}; '
-            f'border-radius:0 0 12px 12px;">{content}</td></tr></table>'
-        )
-
-    analysis_intro_card = card(
-        analysis_intro_html,
-        background=soft_panel_bg,
-        padding="14px 16px",
-        radius="16px",
-    ) if analysis_intro_html else ""
-
-    modifier_html = "".join(
-        f"""
-        {card_with_header(
-            f"{index}. {esc(item['title'])}",
-            (
-                f'<p style="margin:0 0 12px; font-size:15px; line-height:1.88; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{esc(item["phrase"])}</p>'
-                f'<p style="margin:0 0 4px; font-size:13px; line-height:1.5; font-weight:700; color:{accent_text};">修饰对象</p>'
-                f'<p style="margin:0 0 10px; font-size:15px; line-height:1.82; color:{muted_text};">{esc(item["target"])}</p>'
-                f'<p style="margin:0 0 4px; font-size:13px; line-height:1.5; font-weight:700; color:{accent_text};">说明</p>'
-                f'<p style="margin:0; font-size:15px; line-height:1.82; color:{muted_text};">{esc(item["note"])}</p>'
-            ),
-            margin="0 0 16px",
-        )}
-        """
-        for index, item in enumerate(modifier_items, start=1)
-    )
-
-    understanding_html = "".join(
-        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.78; color:{body_text};"><strong>{index}.</strong> {esc(item)}</p>'
-        for index, item in enumerate(understanding_items, start=1)
-    )
-
-    phrase_html = _render_wechat_phrase_cards_html(
-        phrase_items,
-        panel_border=panel_border,
-        heading_text=heading_text,
-        body_text=body_text,
-        accent_text=accent_text,
-        soft_bar_bg=soft_bar_bg,
-    )
-
-    writing_html = "".join(
-        f'<p style="margin:0 0 10px; font-size:15px; line-height:1.78; color:{body_text};"><strong>{index}.</strong> {esc(item)}</p>'
-        for index, item in enumerate(writing_lines, start=1)
-    )
-
-    return f"""
-<section style="margin:0; padding:0; color:#22324d; font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif; text-align:left; background:{page_bg};">
-  {f'<p style="margin:0 0 14px;"><img src="{esc(cover_src)}" alt="article cover" style="display:block; width:100%;" /></p>' if cover_src else ''}
-  <p style="margin:0 0 14px; font-size:19px; line-height:1.48; font-weight:700; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:normal; white-space:normal;">{esc(article.get("title", ""))}</p>
-  <p style="margin:0 0 22px; font-size:14px; line-height:1.7; color:{muted_text};">{esc(source_meta)}</p>
-
-  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【原段落】</p>
-  {card(f'<p style="margin:0; font-size:15px; line-height:1.9; color:#314764; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{paragraph_html}</p>')}
-
-  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【长难句】</p>
-  {card(f'<p style="margin:0; font-size:15px; line-height:1.9; color:{body_text}; text-align:left; letter-spacing:0; word-spacing:0; word-break:normal; overflow-wrap:break-word;">{esc(sentence)}</p>', background=accent_bg)}
-
-  <p style="margin:28px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【分析】</p>
-  <p style="margin:0 0 8px; font-size:15px; line-height:1.7; font-weight:700; color:{accent_text};">主干结构</p>
-  {card(f'<p style="margin:0; font-size:16px; line-height:1.84; font-weight:700; color:{body_text};">{esc(main_structure)}</p>', background=accent_bg, padding="16px 15px")}
-  {analysis_intro_card}
-  <p style="margin:18px 0 10px; font-size:15px; line-height:1.7; font-weight:700; color:{accent_text};">修饰成分</p>
-  {modifier_html}
-
-  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">理解顺序</p>
-  {card(
-      understanding_html or f'<p style="margin:0; font-size:15px; line-height:1.84; color:{muted_text};">待补充理解顺序内容</p>',
-      padding="16px 15px 6px",
-      radius="12px",
-  )}
-
-  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【自然翻译】</p>
-  {card(f'<p style="margin:0; font-size:15px; line-height:1.9; color:{body_text};">{translation}</p>', padding="16px 15px", radius="12px")}
-
-  <div style="margin:28px 0 16px; padding:11px 15px; background:{soft_bar_bg}; border:1px solid {panel_border}; border-radius:12px; font-size:15px; line-height:1.2; font-weight:700; color:{soft_bar_text};">【词汇与表达】</div>
-  {phrase_html}
-
-  <p style="margin:26px 0 10px; font-size:18px; line-height:1.45; font-weight:700; color:{heading_text};">【写作参考】</p>
-  {card(
-      writing_html or f'<p style="margin:0; font-size:15px; line-height:1.84; color:{muted_text};">待补充写作参考内容</p>',
-      padding="16px 15px 6px",
-      radius="12px",
-  )}
-</section>
-""".strip()
 
 
 def _parse_manual_sections(raw: str) -> dict[str, str]:
